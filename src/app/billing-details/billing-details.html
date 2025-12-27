@@ -1,0 +1,62 @@
+<div class="container mt-2" *ngIf="billingDetail">
+    <div class="row">
+      <div class="col-md-6">
+
+
+      <div class = "card">
+        <div class="card-header">Billing ID: {{billingId}}</div>
+        <div class="card-body text-sm-start">
+          <ul class="list-group">
+
+            <li class="list-group-item">BillingID : {{billingDetail.id}}</li>
+            <li class="list-group-item">BillingDate : {{billingDetail.billingDate | date : 'dd/MM/yyyy' }}</li>
+
+
+
+            <li class="list-group-item">CustomerID : {{billingDetail.billing.id}}</li>
+            <li class="list-group-item">CustomerID : {{billingDetail.customer.name}}</li>
+            <li class="list-group-item">CustomerID : {{billingDetail.customer.email}}</li>
+
+          </ul>
+        </div>
+
+      </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">Product Items</div>
+          <div class="card-body">
+            <table class="table table-sm">
+              <thead>
+              <tr class="bg-dark text-white">ProductId</tr>
+              <tr>ProductName</tr><tr>Quantity</tr><tr>unitPrice</tr><tr>Amount</tr>
+
+
+              </thead>
+              <tbody>
+              <tr *ngFor="let pi of billingDetail.productItems">
+                <td>{{pi.product.id}}</td>
+                <td>{{pi.product.name}}</td>
+                <td class="text-end">{{pi.product.unitPrice | number : '.2'}}</td>
+                <td class="text-end">{{pi.product.quantity | number : '.2'}}</td>
+                <td class="text-end">{{pi.amount | number : '.2'}}</td>
+
+
+              </tr>
+
+              <tr class="bg-dark text-white">
+                <td colspan="5" class="text-end">Total : </td>
+                <td  class="text-end">{{billingDetail.total | number : '.2'}} </td>
+              </tr>
+              </tbody>
+
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+</div>
